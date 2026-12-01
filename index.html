@@ -161,6 +161,17 @@ footer p{margin:0 0 8px}
 .kv dt{font-weight:600}
 .kv dd{margin:0;color:var(--muted)}
 .empty{color:var(--muted);padding:18px 0;text-align:center}
+
+/* Big-draw simulator */
+input[type="number"]{min-height:44px}
+.sim-outs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+@media(min-width:760px){.sim-outs{grid-template-columns:repeat(3,1fr)}}
+.sim-out{background:var(--surface2);border-radius:12px;padding:12px 14px}
+.sim-out b{display:block;font-family:"Libre Franklin";font-size:1.28rem;font-weight:800;line-height:1.2}
+.sim-out span{font-size:.8rem;color:var(--muted)}
+.sim-out.bad b{color:var(--accent)}
+.punch b{display:block;font-family:"Libre Franklin";font-size:1.5rem;font-weight:900;line-height:1.15;margin-bottom:6px}
+.punch p{margin:0;font-size:.92rem;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -300,6 +311,105 @@ footer p{margin:0 0 8px}
   <div class="card"><ol class="rank" id="overdueList"></ol></div>
 </section>
 
+<section id="bigdraws">
+  <div class="sec-head"><h2>Should you only play the big draws?</h2><span class="tag">The honest maths</span></div>
+  <p class="sec-sub">The Hongbao Draw and the snowball jackpots feel like the clever time to play — the prize is enormous, so surely the ticket is worth more? The prize grows, but the odds do not move at all: one $1 ordinary ticket has the same <strong>1 in 13,983,816</strong> chance of Group 1 in a $12 million Hongbao draw as in an ordinary Monday draw. Set a “big draws only” pattern below and see what a lifetime of it actually buys.</p>
+
+  <div class="card">
+    <div class="controls">
+      <div class="field"><label for="simDraws">Big draws per year</label><input type="number" id="simDraws" value="4" min="0" max="104" step="1" /></div>
+      <div class="field"><label for="simTickets">Tickets per draw ($1 each)</label><input type="number" id="simTickets" value="1" min="1" max="1000" step="1" /></div>
+      <div class="field"><label for="simYears">Years of playing</label><input type="number" id="simYears" value="20" min="1" max="100" step="1" /></div>
+    </div>
+    <div class="sim-outs">
+      <div class="sim-out"><b id="simSpend">$80</b><span>total spent, over the whole period</span></div>
+      <div class="sim-out"><b id="simBack">$42.82</b><span>expected winnings back, on average</span></div>
+      <div class="sim-out bad"><b id="simNet">−$37.18</b><span>expected net result</span></div>
+      <div class="sim-out bad"><b id="simG1">1 in 174,798</b><span id="simG1sub">chance of ever winning Group 1</span></div>
+      <div class="sim-out bad"><b id="simG2">1 in 29,133</b><span>chance of ever winning Group 2</span></div>
+      <div class="sim-out"><b id="simAny">78%</b><span>chance of winning any prize at all</span></div>
+    </div>
+    <p class="pick-note" id="simVerdict"></p>
+    <p class="pick-note">Exact binomial probabilities for a $1 ordinary (6/49) ticket, not estimates. Expected winnings use the prize structure below: about <strong>$0.54 of every $1</strong> ever comes back as prizes, so the expected loss is roughly <strong>46 cents per dollar</strong>, whatever the jackpot. The default of 4 big draws a year — one Hongbao Draw plus three snowball-sized draws — is a scenario, not a calendar: snowballs have no fixed dates, so change the inputs to match the pattern you have in mind.</p>
+  </div>
+
+  <div class="grid3" style="margin-top:14px">
+    <div class="card punch">
+      <b>2,423,211 years</b>
+      <p>To reach even a 50% chance of one jackpot at 4 big draws a year, you would need 9,692,842 tickets — $9,692,842 of tickets.</p>
+    </div>
+    <div class="card punch">
+      <b>−$1,983,816, guaranteed</b>
+      <p>Buying every one of the 13,983,816 combinations costs $13,983,816 to “guarantee” the 2026 Hongbao prize of $12,000,000 — a certain loss before the prize is even shared with other winners.</p>
+    </div>
+    <div class="card punch">
+      <b>229,243×</b>
+      <p>How much more likely a single ticket is to win the smallest prize — $10 for 3 numbers — than the jackpot. Almost all “winning” is $10, $25 or $50.</p>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-top:14px">
+    <div class="card">
+      <h3 style="margin-bottom:8px">What the set patterns work out to</h3>
+      <div class="table-scroll">
+      <table class="work">
+        <thead><tr><th>Pattern</th><th class="num">Spend</th><th class="num">Jackpot chance</th><th class="num">Any prize</th><th class="num">Expected net</th></tr></thead>
+        <tbody>
+          <tr><td>Hongbao Draw only, 20 years</td><td class="num">$20</td><td class="num">1 in 699,191</td><td class="num">31%</td><td class="num">−$9.30</td></tr>
+          <tr><td>4 big draws a year, 20 years</td><td class="num">$80</td><td class="num">1 in 174,798</td><td class="num">78%</td><td class="num">−$37.18</td></tr>
+          <tr><td>4 big draws a year, 50 years</td><td class="num">$200</td><td class="num">1 in 69,920</td><td class="num">98%</td><td class="num">−$92.96</td></tr>
+          <tr><td>Every draw, 10 years</td><td class="num">$1,040</td><td class="num">1 in 13,446</td><td class="num">~100%</td><td class="num">−$483.40</td></tr>
+          <tr><td>Every draw, 50 years</td><td class="num">$5,200</td><td class="num">1 in 2,690</td><td class="num">~100%</td><td class="num">−$2,417.01</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="pick-note">One $1 ticket per draw in each pattern. Playing every draw for half a century — $5,200 spent — still leaves the jackpot at 1 in 2,690.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:8px">2,000,000 simulated players</h3>
+      <p style="margin:0 0 8px;font-size:.93rem">Each simulated player bought one ticket at 4 big draws a year for 20 years — $80 spent — with prizes paid at the Hongbao 2026 per-share amounts (Group 1 $4,000,000, Group 2 $77,132, Group 3 $1,756, Group 4 $398, then $50 / $25 / $10):</p>
+      <dl class="kv">
+        <dt>Won Group 1</dt><dd>8 of 2,000,000 (11.4 expected by chance)</dd>
+        <dt>Ended ahead</dt><dd>1.55% — about 1 player in 65</dd>
+        <dt>Typical result</dt><dd>Median player lost $70 of the $80; 22.4% won nothing at all</dd>
+        <dt>Average result</dt><dd>−$38.01, matching the exact maths above (−$37.18)</dd>
+        <dt>Hongbao only</dt><dd>Over 20 years of Hongbao-only play, 4 of 2,000,000 won Group 1; 4.75% ended ahead; the median player lost the full $20</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-top:14px">
+    <div class="card">
+      <h3 style="margin-bottom:8px">The odds on one $1 ticket</h3>
+      <div class="table-scroll">
+      <table class="work">
+        <thead><tr><th>Group</th><th>Match</th><th class="num">Chance</th><th class="num">Prize</th></tr></thead>
+        <tbody>
+          <tr><td>Group 1</td><td>6 numbers</td><td class="num">1 in 13,983,816</td><td class="num">Pool share*</td></tr>
+          <tr><td>Group 2</td><td>5 + additional</td><td class="num">1 in 2,330,636</td><td class="num">Pool share*</td></tr>
+          <tr><td>Group 3</td><td>5 numbers</td><td class="num">1 in 55,491</td><td class="num">Pool share*</td></tr>
+          <tr><td>Group 4</td><td>4 + additional</td><td class="num">1 in 22,197</td><td class="num">Pool share*</td></tr>
+          <tr><td>Group 5</td><td>4 numbers</td><td class="num">1 in 1,083</td><td class="num">$50</td></tr>
+          <tr><td>Group 6</td><td>3 + additional</td><td class="num">1 in 812</td><td class="num">$25</td></tr>
+          <tr><td>Group 7</td><td>3 numbers</td><td class="num">1 in 61</td><td class="num">$10</td></tr>
+          <tr><td><strong>Any prize</strong></td><td></td><td class="num"><strong>1 in 53.7</strong></td><td class="num"></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="pick-note">*The prize pool is 54% of sales (net of GST). Groups 1–4 take 38% / 8% / 5.5% / 3% of the pool, shared among that group’s winners; Group 1 has a $1,000,000 minimum. Per the Singapore Pools TOTO Game Rules in force 2 Mar 2026.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:8px">What counts as a “big draw”</h3>
+      <dl class="kv">
+        <dt>Hongbao Draw</dt><dd>Once a year around Chinese New Year. 2026: Fri 27 Feb, Group 1 prize $12,000,000, split 3 ways at $4,000,000 each. Earlier years: $12,351,840 (2024), $12,810,105 (2023), $12,000,000 (2020).</dd>
+        <dt>Snowball draws</dt><dd>No fixed calendar — when Group 1 has no winner, the prize rolls over and grows. It reached $12,198,556 on 9 Nov 2026, and $5,716,687 on 30 Nov 2026 (no winner that night either).</dd>
+        <dt>The catch</dt><dd>A bigger prize is shared by more winners, because big draws sell far more tickets — the 2026 Hongbao $12 million became $4 million each. Your slice shrinks as the headline grows; your odds never change.</dd>
+      </dl>
+      <p class="pick-note">If you play, treat the $1 as the price of a moment’s entertainment — never as an investment, a savings plan, or money you need back. Play only within your means.</p>
+    </div>
+  </div>
+</section>
+
 <section id="samedate">
   <div class="sec-head"><h2>Same-date lookup</h2><span class="tag">Calendar date</span></div>
   <p class="sec-sub">Every dated past draw that fell on a given month and day — across all eras that have dates — and how often each number came up on that date in the 6/49 era. Most dates have only 3–4 draws behind them, so treat any pattern here as curiosity, not signal. Draws before draw 1001 have no recorded date, so they can never appear here.</p>
@@ -361,6 +471,7 @@ footer p{margin:0 0 8px}
 
 <footer>
   <p><strong>Sources:</strong> Singapore Pools official draw archive (draws 40–2340, fetched 1 Dec 2026) and Lottolyzer — Singapore TOTO history, summary view: <a href="https://en.lottolyzer.com/history/singapore/toto/page/1/per-page/50/summary-view" target="_blank" rel="noopener">en.lottolyzer.com/history/singapore/toto</a> (draws 2341–4239, snapshot 1 Dec 2026, covering draws to 30 Nov 2026).</p>
+  <p><strong>Simulator sources:</strong> odds and prize structure from the Singapore Pools TOTO Game Rules (in force 2 Mar 2026); Hongbao Draw 2026 prize and winners as drawn on 27 Feb 2026. Exact probabilities and the 2,000,000-player simulation computed 1 Dec 2026.</p>
   <p>Play responsibly. Frequency analysis describes the past; it does not improve your chances in any future draw.</p>
 </footer>
 
@@ -584,6 +695,51 @@ function renderHistory(){
 document.getElementById("prevBtn").addEventListener("click", function(){ page--; renderHistory(); });
 document.getElementById("nextBtn").addEventListener("click", function(){ page++; renderHistory(); });
 renderHistory();
+
+/* ---- Big-draw simulator ---- */
+var SIM = { g1: 1/13983816, g2: 1/2330636, any: 1/53.7, evBack: 0.5352, evLoss: 0.4648 };
+function simMoney(x, dec){
+  var s = Math.abs(x).toLocaleString("en-SG", {minimumFractionDigits: dec, maximumFractionDigits: dec});
+  return (x < 0 ? "−$" : "$") + s;
+}
+function simOneIn(p){
+  if (p <= 0) return "—";
+  if (p >= 0.99995) return "a near-certainty";
+  return "1 in " + Math.round(1/p).toLocaleString("en-SG");
+}
+function simPct(p){
+  if (p >= 0.995) return "~100%";
+  if (p >= 0.1) return Math.round(p*100) + "%";
+  return (p*100).toFixed(1) + "%";
+}
+function runSim(){
+  function val(id, dflt, max){
+    var v = parseInt(document.getElementById(id).value, 10);
+    if (isNaN(v) || v < 0) v = dflt;
+    return Math.min(v, max);
+  }
+  var draws = val("simDraws", 4, 104), per = Math.max(1, val("simTickets", 1, 1000)), years = val("simYears", 20, 100);
+  var n = draws * per * years;
+  var pG1 = 1 - Math.pow(1 - SIM.g1, n);
+  var pG2 = 1 - Math.pow(1 - SIM.g2, n);
+  var pAny = 1 - Math.pow(1 - SIM.any, n);
+  document.getElementById("simSpend").textContent = simMoney(n, 0);
+  document.getElementById("simBack").textContent = simMoney(n * SIM.evBack, 2);
+  document.getElementById("simNet").textContent = simMoney(-n * SIM.evLoss, 2);
+  document.getElementById("simG1").textContent = simOneIn(pG1);
+  document.getElementById("simG2").textContent = simOneIn(pG2);
+  document.getElementById("simAny").textContent = simPct(pAny);
+  document.getElementById("simVerdict").textContent = n === 0
+    ? "No tickets, no spend — the only pattern with a guaranteed net of $0."
+    : "That is " + n.toLocaleString("en-SG") + " ticket" + (n === 1 ? "" : "s") + " over " + years + " year" + (years === 1 ? "" : "s") +
+      ". The realistic outcome: win a few small prizes along the way (" + simPct(pAny) + " chance of winning anything at all), end about " +
+      simMoney(n * SIM.evLoss, 2).replace("−", "") + " down, and never come close to the jackpot — the chance of Group 1 stays at " + simOneIn(pG1) + ".";
+}
+["simDraws","simTickets","simYears"].forEach(function(id){
+  document.getElementById(id).addEventListener("input", runSim);
+  document.getElementById(id).addEventListener("change", runSim);
+});
+runSim();
 </script>
 </body>
 </html>
